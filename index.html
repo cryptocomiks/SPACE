@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Univers Spatial — Alternatives & Opportunités | CryptoComiks</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:#000;color:#d6e8ff;font-family:'Sora',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+#space{position:fixed;inset:0;z-index:0;background:#000}
+
+:root{
+  --c:#00ccff;--g:#f0b429;--r:#f04060;--gr:#00d98b;--p:#9b6dff;--or:#ff7c3a;
+  --mt:rgba(214,232,255,.7);--dim:rgba(58,82,114,.9);--rad:14px;
+}
+
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--c),var(--p),var(--g));z-index:999;width:0;transition:width .06s}
+
+nav{position:fixed;top:2px;left:0;right:0;z-index:800;height:50px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:rgba(0,4,14,.85);backdrop-filter:blur(24px);border-bottom:1px solid rgba(0,200,255,.1)}
+.logo{font-weight:600;font-size:.82rem;letter-spacing:.05em}
+.logo em{color:var(--c);font-style:normal}
+.nav-tag{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+
+.ticker-bar{position:fixed;top:52px;left:0;right:0;z-index:700;background:rgba(0,3,12,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,200,255,.08);padding:7px 0;overflow:hidden}
+.ticker-inner{display:flex;gap:36px;white-space:nowrap;animation:tick 36s linear infinite}
+.ticker-inner span{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--dim);letter-spacing:.07em}
+.ticker-inner strong{color:var(--c)}.up{color:var(--gr)!important}.dn{color:var(--r)!important}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:108px 18px 44px}
+.hero-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(0,204,255,.07);border:1px solid rgba(0,204,255,.18);border-radius:100px;padding:4px 13px;font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:18px;width:fit-content}
+.chip-dot{width:5px;height:5px;border-radius:50%;background:var(--c);animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h1{font-size:clamp(2.4rem,10vw,5rem);font-weight:700;line-height:.93;letter-spacing:-.03em;margin-bottom:14px}
+.h1-top{display:block;background:linear-gradient(135deg,#fff 0%,#b8d8ff 40%,var(--c) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.h1-bot{display:block;color:var(--g);-webkit-text-fill-color:var(--g);font-size:.6em}
+.hero-lead{font-size:.88rem;color:rgba(214,232,255,.6);max-width:400px;margin-bottom:24px;line-height:1.65}
+
+.kpi-row{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.kpi{background:rgba(4,12,30,.58);backdrop-filter:blur(14px);border:1px solid rgba(0,200,255,.12);border-radius:12px;padding:13px 15px}
+.kpi-v{font-weight:700;font-size:1.15rem;background:linear-gradient(135deg,var(--c),#6dd5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:3px}
+.kpi-v.g{background:linear-gradient(135deg,var(--g),#ffd580);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.kpi-v.gr{background:linear-gradient(135deg,var(--gr),#80ffe0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.kpi-l{font-family:'DM Mono',monospace;font-size:.57rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+
+.scroll-cue{position:absolute;bottom:22px;right:18px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.scroll-cue span{font-family:'DM Mono',monospace;font-size:.52rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.scroll-bar{width:1px;height:32px;background:linear-gradient(var(--c),transparent);animation:sb 2s ease-in-out infinite}
+@keyframes sb{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* SECTIONS */
+.s{position:relative;z-index:1;padding:52px 18px;border-top:1px solid rgba(0,200,255,.06)}
+.s-inner{max-width:680px;margin:0 auto}
+.eyebrow{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--c);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.eyebrow::before{content:'//';color:rgba(0,200,255,.3)}
+h2{font-size:clamp(1.45rem,5vw,1.85rem);font-weight:600;line-height:1.18;letter-spacing:-.025em;margin-bottom:18px}
+
+/* COMPANY CARDS — the big ones */
+.company-card{
+  background:rgba(4,14,32,.52);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(0,200,255,.12);
+  border-radius:18px;padding:20px;
+  margin-bottom:14px;
+  position:relative;overflow:hidden;
+}
+.company-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,200,255,.3),transparent)}
+.company-card.tier1{border-color:rgba(0,217,139,.22)}
+.company-card.tier1::before{background:linear-gradient(90deg,transparent,rgba(0,217,139,.4),transparent)}
+.company-card.tier2{border-color:rgba(0,204,255,.18)}
+.company-card.tier2::before{background:linear-gradient(90deg,transparent,rgba(0,204,255,.3),transparent)}
+.company-card.tier3{border-color:rgba(240,180,41,.18)}
+.company-card.tier3::before{background:linear-gradient(90deg,transparent,rgba(240,180,41,.3),transparent)}
+.company-card.def{border-color:rgba(155,109,255,.18)}
+.company-card.def::before{background:linear-gradient(90deg,transparent,rgba(155,109,255,.3),transparent)}
+
+.cc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.cc-info{}
+.cc-ticker{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--dim);letter-spacing:.08em;margin-bottom:3px}
+.cc-name{font-weight:700;font-size:1.05rem;letter-spacing:-.01em;margin-bottom:4px}
+.cc-tag{display:inline-flex;font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:.07em;text-transform:uppercase;border-radius:100px;padding:3px 9px;border:1px solid}
+.cc-tag.alt{color:var(--gr);border-color:rgba(0,217,139,.25);background:rgba(0,217,139,.07)}
+.cc-tag.proxy{color:var(--c);border-color:rgba(0,204,255,.25);background:rgba(0,204,255,.07)}
+.cc-tag.def{color:var(--p);border-color:rgba(155,109,255,.25);background:rgba(155,109,255,.07)}
+.cc-tag.etf{color:var(--g);border-color:rgba(240,180,41,.25);background:rgba(240,180,41,.07)}
+.cc-tag.risky{color:var(--r);border-color:rgba(240,64,96,.25);background:rgba(240,64,96,.07)}
+
+.cc-score{flex-shrink:0;text-align:center}
+.cc-score-n{font-family:'DM Mono',monospace;font-weight:700;font-size:1.4rem;line-height:1}
+.cc-score-n.hi{color:var(--gr)}.cc-score-n.mid{color:var(--g)}.cc-score-n.lo{color:var(--r)}
+.cc-score-l{font-family:'DM Mono',monospace;font-size:.52rem;color:var(--dim);text-transform:uppercase}
+
+.cc-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.cc-m{background:rgba(0,0,0,.25);border-radius:8px;padding:8px 10px;text-align:center}
+.cc-m-v{font-weight:600;font-size:.88rem;color:var(--c)}
+.cc-m-v.g{color:var(--g)}.cc-m-v.gr{color:var(--gr)}.cc-m-v.r{color:var(--r)}
+.cc-m-l{font-family:'DM Mono',monospace;font-size:.52rem;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+
+.cc-body{font-size:.82rem;color:var(--mt);line-height:1.62;margin-bottom:8px}
+.cc-why{font-size:.78rem;color:rgba(0,217,139,.9);font-style:italic;margin-top:6px;padding-top:6px;border-top:1px solid rgba(0,200,255,.08)}
+.cc-src{font-family:'DM Mono',monospace;font-size:.57rem;color:var(--dim);margin-top:6px}
+.cc-perf{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.perf-item{display:flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:.6rem}
+.perf-dot{width:6px;height:6px;border-radius:50%}
+
+/* GENERIC CARDS */
+.card{background:rgba(4,14,32,.5);backdrop-filter:blur(16px);border:1px solid rgba(0,200,255,.11);border-radius:var(--rad);padding:17px;margin-bottom:11px;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,200,255,.28),transparent)}
+.card.r-{border-color:rgba(240,64,96,.18);background:rgba(28,4,10,.42)}
+.card.r-::before{background:linear-gradient(90deg,transparent,rgba(240,64,96,.35),transparent)}
+.card.g-{border-color:rgba(0,217,139,.17);background:rgba(0,18,10,.35)}
+.card.g-::before{background:linear-gradient(90deg,transparent,rgba(0,217,139,.3),transparent)}
+.card.y-{border-color:rgba(240,180,41,.17);background:rgba(22,16,0,.35)}
+.card.y-::before{background:linear-gradient(90deg,transparent,rgba(240,180,41,.28),transparent)}
+.card.p-{border-color:rgba(155,109,255,.17);background:rgba(12,4,28,.35)}
+.card.p-::before{background:linear-gradient(90deg,transparent,rgba(155,109,255,.28),transparent)}
+.ci{font-size:1.35rem;margin-bottom:7px}
+.ct{font-weight:600;font-size:.92rem;margin-bottom:5px;letter-spacing:-.01em}
+.cb{font-size:.82rem;color:var(--mt);line-height:1.62}
+.csrc{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--dim);margin-top:8px}
+
+/* HIGHLIGHT */
+.hl{border-left:2px solid var(--c);background:rgba(0,204,255,.04);backdrop-filter:blur(8px);border-radius:0 12px 12px 0;padding:13px 16px;margin:14px 0}
+.hl p{font-size:.83rem;color:rgba(214,232,255,.88);line-height:1.65}
+.hl strong{color:var(--c)}
+.hl.y{border-left-color:var(--g);background:rgba(240,180,41,.04)}
+.hl.y strong{color:var(--g)}
+.hl.r{border-left-color:var(--r);background:rgba(240,64,96,.04)}
+.hl.r strong{color:var(--r)}
+.hl.g{border-left-color:var(--gr);background:rgba(0,217,139,.04)}
+.hl.g strong{color:var(--gr)}
+.hl.p{border-left-color:var(--p);background:rgba(155,109,255,.04)}
+.hl.p strong{color:var(--p)}
+
+/* STATS */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:rgba(4,14,32,.5);backdrop-filter:blur(12px);border:1px solid rgba(0,200,255,.1);border-radius:11px;padding:12px 10px;text-align:center}
+.sn{font-weight:700;font-size:1rem;line-height:1}
+.sn.c{background:linear-gradient(135deg,var(--c),#6dd5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sn.g{color:var(--g)}.sn.r{color:var(--r)}.sn.gr{color:var(--gr)}.sn.p{color:var(--p)}
+.sl{font-family:'DM Mono',monospace;font-size:.54rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;margin-top:3px;line-height:1.3}
+
+/* CHART */
+.chart-box{background:rgba(2,8,22,.55);backdrop-filter:blur(18px);border:1px solid rgba(0,200,255,.1);border-radius:var(--rad);padding:16px;margin:14px 0}
+.cl{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--c);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.cl::before{content:'◈';opacity:.5}
+
+/* TIER LABEL */
+.tier-label{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.tier-dot{width:10px;height:10px;border-radius:50%}
+.tier-text{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500}
+
+/* QUOTE */
+.quote{border-left:2px solid var(--g);background:rgba(240,180,41,.04);border-radius:0 12px 12px 0;padding:14px 16px;margin:18px 0}
+.qt{font-weight:500;font-size:.9rem;line-height:1.55;color:#d6e8ff;font-style:italic;margin-bottom:6px}
+.qs{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--g)}
+
+/* CTA */
+.cta{position:relative;z-index:1;padding:68px 18px 90px;text-align:center}
+.cta-ey{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--c);letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+.cta-t{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:700;line-height:1.12;letter-spacing:-.025em;margin-bottom:12px}
+.cta-t span{background:linear-gradient(135deg,var(--c),#70c5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cta-sub{font-size:.85rem;color:rgba(214,232,255,.55);max-width:320px;margin:0 auto 26px;line-height:1.65}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#1545cc,var(--c));color:#fff;text-decoration:none;font-weight:600;font-size:.88rem;padding:15px 28px;border-radius:100px;box-shadow:0 0 40px rgba(0,200,255,.18);width:100%;max-width:300px}
+.cta-note{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--dim);margin-top:11px}
+
+footer{position:relative;z-index:1;border-top:1px solid rgba(0,200,255,.07);padding:22px 18px;text-align:center;font-family:'DM Mono',monospace;font-size:.58rem;color:var(--dim);line-height:2}
+footer a{color:var(--c);text-decoration:none}
+
+.r{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.r.v{opacity:1;transform:translateY(0)}
+
+@media(min-width:600px){
+  .s{padding:60px 24px}.s-inner{max-width:740px}
+  .hero{padding:110px 24px 52px}
+  .kpi-row{grid-template-columns:repeat(4,1fr)}
+  .sg{grid-template-columns:repeat(6,1fr)}
+  .cc-metrics{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<canvas id="space"></canvas>
+<div id="prog"></div>
+
+<nav>
+  <div class="logo">CRYPTO<em>COMIKS</em> — SPATIAL</div>
+  <div class="nav-tag">Juin 2026 · Alternatives & Opportunités</div>
+</nav>
+
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span>RKLB <strong class="up">+425% sur 12 mois</strong></span>
+    <span>ASTS <strong class="up">+381% sur 12 mois</strong></span>
+    <span>LUNR <strong class="up">+181% sur 12 mois</strong></span>
+    <span>RDW <strong class="up">+240% sur 12 mois</strong></span>
+    <span>PL record revenus <strong>307,7 M$</strong></span>
+    <span>LUNR backlog <strong>1,1 Md$</strong></span>
+    <span>RKLB backlog <strong>2,2 Md$</strong></span>
+    <span>SDA PWSA Tranche 3 <strong>3,5 Md$</strong></span>
+    <span>ASTS BlueBird <strong>Lancement mi-juin 2026</strong></span>
+    <span>SPCX IPO <strong>12 JUIN 2026</strong></span>
+    <span>Lockheed Martin espace <strong>13 Md$</strong> annuels</span>
+    <span>RKLB <strong class="up">+425% sur 12 mois</strong></span>
+    <span>ASTS <strong class="up">+381% sur 12 mois</strong></span>
+    <span>LUNR <strong class="up">+181% sur 12 mois</strong></span>
+    <span>RDW <strong class="up">+240% sur 12 mois</strong></span>
+    <span>PL record revenus <strong>307,7 M$</strong></span>
+    <span>LUNR backlog <strong>1,1 Md$</strong></span>
+    <span>RKLB backlog <strong>2,2 Md$</strong></span>
+    <span>SDA PWSA Tranche 3 <strong>3,5 Md$</strong></span>
+    <span>ASTS BlueBird <strong>Lancement mi-juin 2026</strong></span>
+    <span>SPCX IPO <strong>12 JUIN 2026</strong></span>
+    <span>Lockheed Martin espace <strong>13 Md$</strong> annuels</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-chip"><span class="chip-dot"></span>Univers Spatial — Alternatives & Proxies — Juin 2026</div>
+  <h1>
+    <span class="h1-top">L'UNIVERS SPATIAL</span>
+    <span class="h1-bot">Au-delà de SpaceX</span>
+  </h1>
+  <p class="hero-lead">SpaceX n'est que la tête de pont. L'écosystème spatial compte des dizaines d'acteurs cotés — alternatives directes, proxies de croissance, géants défense — qui montent mécaniquement quand le spatial monte.</p>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-v">15+</div><div class="kpi-l">Actions analysées</div></div>
+    <div class="kpi"><div class="kpi-v g">+425%</div><div class="kpi-l">RKLB sur 12 mois</div></div>
+    <div class="kpi"><div class="kpi-v gr">3,5 Md$</div><div class="kpi-l">Contrats SDA/PWSA</div></div>
+    <div class="kpi"><div class="kpi-v">2026</div><div class="kpi-l">Année charnière</div></div>
+  </div>
+  <div class="scroll-cue">
+    <div class="scroll-bar"></div>
+    <span>scroll</span>
+  </div>
+</div>
+
+<!-- ── 01 : INTRODUCTION ── -->
+<div class="s" id="intro">
+<div class="s-inner">
+  <div class="eyebrow r">01 — Comprendre l'écosystème</div>
+  <h2 class="r">Quand SpaceX monte, tout le secteur monte mécaniquement. Voici pourquoi.</h2>
+
+  <div class="hl r">
+    <p>L'IPO de SpaceX est bien plus qu'un événement de marché ordinaire. Elle va créer un <strong>benchmark de valorisation sectorielle</strong> qui n'a jamais existé auparavant. Comme Nvidia a légitimé l'IA en bourse, SpaceX va légitimer le spatial aux yeux des fonds institutionnels. Des centaines de milliards vont affluer dans le secteur. Les acteurs cotés, déjà en mouvement, sont les premiers bénéficiaires.</p>
+  </div>
+
+  <div class="quote r">
+    <div class="qt">"SpaceX pourrait devenir pour l'industrie spatiale ce que Nvidia est devenu pour l'IA — l'événement catalyseur qui déverrouille à l'échelle institutionnelle des capitaux dans tout le secteur."</div>
+    <div class="qs">— Thomas Hughes, MarketBeat, avril 2026</div>
+  </div>
+
+  <div class="sg r">
+    <div class="stat"><div class="sn c">+425%</div><div class="sl">RKLB 12 mois</div></div>
+    <div class="stat"><div class="sn gr">+381%</div><div class="sl">ASTS 12 mois</div></div>
+    <div class="stat"><div class="sn g">+240%</div><div class="sl">RDW 12 mois</div></div>
+    <div class="stat"><div class="sn c">+181%</div><div class="sl">LUNR 12 mois</div></div>
+    <div class="stat"><div class="sn gr">+169%</div><div class="sl">PL 12 mois</div></div>
+    <div class="stat"><div class="sn p">Accél.</div><div class="sl">Avant IPO</div></div>
+  </div>
+
+  <div class="hl g r">
+    <p><strong>Mécanique simple :</strong> Avant même l'IPO, le simple buzz SpaceX a provoqué des rallyes de +15 à +70% sur les actions spatiales cotées en quelques séances. Quand SpaceX sera coté et que les fonds indiciels devront acheter SPCX, ils achèteront aussi les autres. <strong>Ce n'est pas de la spéculation — c'est de la mécanique de flux.</strong></p>
+    <div class="csrc">Source : MarketBeat, XTB, xtb.com, avril-mai 2026</div>
+  </div>
+
+  <div class="chart-box r">
+    <div class="cl">Performance sur 12 mois — Actions spatiales cotées vs S&P500</div>
+    <canvas id="c_perf" height="240"></canvas>
+  </div>
+</div>
+</div>
+
+<!-- ── 02 : ALTERNATIVES DIRECTES ── -->
+<div class="s" id="alternatives">
+<div class="s-inner">
+  <div class="eyebrow r">02 — Alternatives Directes à SpaceX</div>
+  <h2 class="r">Les entreprises qui font ce que SpaceX fait, cotées en bourse, accessibles aujourd'hui.</h2>
+
+  <div class="hl r">
+    <p>Ces entreprises sont des <strong>concurrents ou complémentaires directs</strong> de SpaceX — elles adressent les mêmes marchés (lancement, connectivité satellite, observation terrestre, infrastructure lunaire) avec des valorisations infiniment plus accessibles. Cantor Fitzgerald a désigné Rocket Lab comme <strong>"premier alternative to SpaceX en 2026."</strong></p>
+    <div class="csrc">Source : Finviz, Cantor Fitzgerald, janvier 2026</div>
+  </div>
+
+  <!-- ROCKET LAB -->
+  <div class="tier-label r"><div class="tier-dot" style="background:var(--gr)"></div><div class="tier-text" style="color:var(--gr)">Tier 1 — Priorité maximale</div></div>
+
+  <div class="company-card tier1 r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">NASDAQ: RKLB</div>
+        <div class="cc-name">Rocket Lab USA</div>
+        <div class="cc-tag alt">Alternative directe</div>
+      </div>
+      <div class="cc-score">
+        <div class="cc-score-n hi">9/10</div>
+        <div class="cc-score-l">Score</div>
+      </div>
+    </div>
+    <div class="cc-metrics">
+      <div class="cc-m"><div class="cc-m-v gr">200 M$</div><div class="cc-m-l">Revenus Q1 2026</div></div>
+      <div class="cc-m"><div class="cc-m-v gr">+63,5%</div><div class="cc-m-l">Croissance YoY</div></div>
+      <div class="cc-m"><div class="cc-m-v gr">2,2 Md$</div><div class="cc-m-l">Backlog</div></div>
+      <div class="cc-m"><div class="cc-m-v g">~49 Md$</div><div class="cc-m-l">Market cap</div></div>
+    </div>
+    <div class="cc-body">Rocket Lab est le seul vrai concurrent coté à SpaceX sur le lancement commercial. 21 lancements Electron en 2025 avec 100% de succès — 79 missions réussies au total. Contrat SDA (Space Defense Agency) de 816 M$ pour la fabrication de satellites de défense. Contrat PWSA Tranche 3 de 805 M$. Acquisition de Mynaric (communications laser) en mars 2026. Premier contrat ESA en mars 2026. Développement de Neutron — lanceur medium-lift 8 tonnes, premier vol fin 2026.</div>
+    <div class="cc-perf">
+      <div class="perf-item"><div class="perf-dot" style="background:var(--gr)"></div><span style="color:var(--gr)">+425% sur 12 mois</span></div>
+      <div class="perf-item"><div class="perf-dot" style="background:var(--c)"></div><span style="color:var(--c)">Record Q1 2026</span></div>
+    </div>
+    <div class="cc-why">💡 Pourquoi monter mécaniquement avec SpaceX : SpaceX valide le marché du lancement commercial. Chaque contrat raté par SpaceX (sur-réservé) va chez Rocket Lab. L'explosion Blue Origin NG4 redirige directement des clients vers RKLB.</div>
+    <div class="cc-src">Source : Cryptoast.fr, 247wallst.com, MarketBeat, Spacenews — mai 2026</div>
+  </div>
+
+  <!-- AST SPACEMOBILE -->
+  <div class="company-card tier1 r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">NASDAQ: ASTS</div>
+        <div class="cc-name">AST SpaceMobile</div>
+        <div class="cc-tag alt">Concurrent direct Starlink</div>
+      </div>
+      <div class="cc-score">
+        <div class="cc-score-n hi">8/10</div>
+        <div class="cc-score-l">Score</div>
+      </div>
+    </div>
+    <div class="cc-metrics">
+      <div class="cc-m"><div class="cc-m-v gr">133,80$</div><div class="cc-m-l">52-week high</div></div>
+      <div class="cc-m"><div class="cc-m-v gr">+381%</div><div class="cc-m-l">12 mois</div></div>
+      <div class="cc-m"><div class="cc-m-v g">AT&T/Vodafone</div><div class="cc-m-l">Partenaires</div></div>
+      <div class="cc-m"><div class="cc-m-v c">Mi-juin 26</div><div class="cc-m-l">Launch BlueBird</div></div>
+    </div>
+    <div class="cc-body">AST SpaceMobile construit la première constellation de satellites capable de connecter directement des smartphones classiques — sans antenne spéciale. Backed par AT&T, Vodafone, Rakuten. SpaceX a explicitement identifié ASTS comme concurrent direct dans son S-1. BlueBird satellites 8, 9, 10 en cours d'intégration à Cap Canaveral, lancement sur Falcon 9 SpaceX en mi-juin 2026. Marché adressable : 5 milliards de personnes non couvertes.</div>
+    <div class="cc-perf">
+      <div class="perf-item"><div class="perf-dot" style="background:var(--gr)"></div><span style="color:var(--gr)">+381% sur 12 mois</span></div>
+      <div class="perf-item"><div class="perf-dot" style="background:var(--g)"></div><span style="color:var(--g)">Sentiment "extremely bullish"</span></div>
+    </div>
+    <div class="cc-why">💡 Pourquoi monter mécaniquement : ASTS est le concurrent Starlink coté. Quand SpaceX légitime le marché de la connectivité spatiale à 1 800 Md$, ASTS en capte le reflet. Attention : couverture réseau repoussée à 2028 par un analyste post-explosion Blue Origin.</div>
+    <div class="cc-src">Source : Stocktwits, Motley Fool, S-1 SpaceX — mai-juin 2026</div>
+  </div>
+
+  <!-- INTUITIVE MACHINES -->
+  <div class="tier-label r"><div class="tier-dot" style="background:var(--c)"></div><div class="tier-text" style="color:var(--c)">Tier 2 — Forte exposition</div></div>
+
+  <div class="company-card tier2 r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">NASDAQ: LUNR</div>
+        <div class="cc-name">Intuitive Machines</div>
+        <div class="cc-tag alt">Infrastructure lunaire</div>
+      </div>
+      <div class="cc-score">
+        <div class="cc-score-n hi">8/10</div>
+        <div class="cc-score-l">Score</div>
+      </div>
+    </div>
+    <div class="cc-metrics">
+      <div class="cc-m"><div class="cc-m-v gr">210 M$</div><div class="cc-m-l">Revenus 2025</div></div>
+      <div class="cc-m"><div class="cc-m-v gr">900M-1Md$</div><div class="cc-m-l">Guideline 2026</div></div>
+      <div class="cc-m"><div class="cc-m-v gr">1,1 Md$</div><div class="cc-m-l">Backlog record</div></div>
+      <div class="cc-m"><div class="cc-m-v g">4,4 Md$</div><div class="cc-m-l">Market cap</div></div>
+    </div>
+    <div class="cc-body">Intuitive Machines conçoit et opère des atterrisseurs lunaires pour le programme Artemis de la NASA. La Lune abrite de l'hélium-3 et de la glace lunaire convertible en carburant de fusée — des ressources qui intéressent directement SpaceX pour les missions Mars. LUNR est le fournisseur d'infrastructure de la chaîne Terre→Lune→Mars. Guidance 2026 : revenus ×5 vs 2025. Backlog record de 1,1 Md$.</div>
+    <div class="cc-perf">
+      <div class="perf-item"><div class="perf-dot" style="background:var(--gr)"></div><span style="color:var(--gr)">+181% sur 12 mois</span></div>
+      <div class="perf-item"><div class="perf-dot" style="background:var(--c)"></div><span style="color:var(--c)">52-week high 46,70$ (28/05)</span></div>
+    </div>
+    <div class="cc-why">💡 Pourquoi monter mécaniquement : La thèse Mars de Musk passe par la Lune. Chaque dollar investi dans Artemis crée de la valeur pour LUNR. Plus SpaceX parle de Mars, plus l'infrastructure lunaire reçoit des contrats NASA.</div>
+    <div class="cc-src">Source : Motley Fool, 247wallst.com, Stocktwits — juin 2026</div>
+  </div>
+
+  <!-- PLANET LABS -->
+  <div class="company-card tier2 r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">NYSE: PL</div>
+        <div class="cc-name">Planet Labs PBC</div>
+        <div class="cc-tag alt">Observation terrestre</div>
+      </div>
+      <div class="cc-score">
+        <div class="cc-score-n mid">7/10</div>
+        <div class="cc-score-l">Score</div>
+      </div>
+    </div>
+    <div class="cc-metrics">
+      <div class="cc-m"><div class="cc-m-v gr">307,7 M$</div><div class="cc-m-l">Revenus FY2026 rec.</div></div>
+      <div class="cc-m"><div class="cc-m-v r">-247 M$</div><div class="cc-m-l">Pertes FY2026</div></div>
+      <div class="cc-m"><div class="cc-m-v g">38$</div><div class="cc-m-l">52-week high</div></div>
+      <div class="cc-m"><div class="cc-m-v c">200+</div><div class="cc-m-l">Satellites actifs</div></div>
+    </div>
+    <div class="cc-body">Planet Labs opère la plus grande constellation d'imagerie terrestre au monde — plus de 200 satellites Dove et SkySat. Revenus record FY2026. Clientèle : gouvernements, défense, agriculture, urbanisme. En avril 2026, Planet Labs a bondi de +16,9% en une seule séance sur le buzz SpaceX — premier mouvement du secteur. Long runway vers la rentabilité mais data spatiale = infrastructure stratégique.</div>
+    <div class="cc-perf">
+      <div class="perf-item"><div class="perf-dot" style="background:var(--gr)"></div><span style="color:var(--gr)">+16,9% en une séance (buzz SpaceX)</span></div>
+    </div>
+    <div class="cc-why">💡 Pourquoi monter mécaniquement : Plus il y a de satellites en orbite (SpaceX en lance 165/an), plus les données d'observation ont de la valeur. Planet Labs est le "cloud spatial" des données terrestres.</div>
+    <div class="cc-src">Source : TS2 Space, MarketBeat, Yahoo Finance — avril 2026</div>
+  </div>
+
+  <!-- REDWIRE -->
+  <div class="company-card tier2 r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">NYSE: RDW</div>
+        <div class="cc-name">Redwire Corporation</div>
+        <div class="cc-tag alt">Infrastructure spatiale</div>
+      </div>
+      <div class="cc-score">
+        <div class="cc-score-n mid">7/10</div>
+        <div class="cc-score-l">Score</div>
+      </div>
+    </div>
+    <div class="cc-metrics">
+      <div class="cc-m"><div class="cc-m-v gr">335 M$</div><div class="cc-m-l">Revenus 2025</div></div>
+      <div class="cc-m"><div class="cc-m-v gr">+10%</div><div class="cc-m-l">Croissance</div></div>
+      <div class="cc-m"><div class="cc-m-l">Record backlog</div></div>
+      <div class="cc-m"><div class="cc-m-v gr">+240%</div><div class="cc-m-l">12 mois</div></div>
+    </div>
+    <div class="cc-body">Redwire fabrique les composants qui peuplent les satellites — panneaux solaires déployables, senseurs, avionique, systèmes de fabrication en microgravité. Contrat belge (premier satellite national de sécurité de la Belgique). Navigation pour la mission Dragonfly NASA sur Titan (lancement 2028). Q4 2025 : +56,4% de revenus. Exposition directe à chaque satellite lancé, quelle que soit la fusée.</div>
+    <div class="cc-perf">
+      <div class="perf-item"><div class="perf-dot" style="background:var(--gr)"></div><span style="color:var(--gr)">+240% sur 12 mois</span></div>
+      <div class="perf-item"><div class="perf-dot" style="background:var(--c)"></div><span style="color:var(--c)">52-week high 26,60$ (28/05)</span></div>
+    </div>
+    <div class="cc-why">💡 Pourquoi monter mécaniquement : Redwire fournit des composants à chaque satellite construit. Plus il y a de lancements (SpaceX ou autre), plus ses revenus croissent. C'est un fournisseur de l'ensemble du secteur.</div>
+    <div class="cc-src">Source : Stocktwits, Yahoo Finance, FPJ — mai 2026</div>
+  </div>
+</div>
+</div>
+
+<!-- ── 03 : PROXIES FOURNISSEURS ── -->
+<div class="s" id="proxies">
+<div class="s-inner">
+  <div class="eyebrow r">03 — Fournisseurs & Proxies SpaceX Directs</div>
+  <h2 class="r">Ces entreprises gagnent que SpaceX réussisse ou non son IPO.</h2>
+
+  <div class="hl y r">
+    <p><strong>La logique des proxies :</strong> Ces entreprises sont dans la chaîne de valeur directe de SpaceX — elles livrent des composants, des matériaux ou des services à SpaceX ou à Starlink. Leurs contrats sont documentés. Leur croissance est mécaniquement liée à celle de Starlink et Starship. Valorisations bien plus raisonnables que SPCX.</p>
+  </div>
+
+  <div class="company-card tier3 r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">TWSE: 6285</div>
+        <div class="cc-name">Wistron NeWeb Corp (WNC)</div>
+        <div class="cc-tag proxy">Proxy #1 — Score 9.5/10</div>
+      </div>
+      <div class="cc-score">
+        <div class="cc-score-n hi">9.5</div>
+        <div class="cc-score-l">/10</div>
+      </div>
+    </div>
+    <div class="cc-body">Fabricant principal des terminaux Starlink (antennes "pizza"). Seul fournisseur taïwanais avec relation SpaceX publiquement documentée. SpaceX a demandé à WNC d'accélérer et délocaliser au Vietnam. 90 M$ investis dans le site de Hà Nam. Capacité visée : 20 M d'unités/an. Chaque abonné Starlink = un terminal WNC.</div>
+    <div class="cc-why">💡 Logique directe : 10M abonnés → 50M = ×5 commandes WNC. Simple. Documenté. Sans exposition au risque Musk ni au multiple de 101x.</div>
+    <div class="cc-src">Source : Taipei Times, Reuters, Space Watch Africa</div>
+  </div>
+
+  <div class="company-card tier3 r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">AIM: FTC</div>
+        <div class="cc-name">Filtronic plc</div>
+        <div class="cc-tag proxy">Proxy — Score 8.5/10</div>
+      </div>
+      <div class="cc-score">
+        <div class="cc-score-n hi">8.5</div>
+        <div class="cc-score-l">/10</div>
+      </div>
+    </div>
+    <div class="cc-body">Fabrique les amplificateurs RF/GaN (radiofréquence / nitrure de gallium) embarqués dans les satellites Starlink. 115 M$+ de contrats cumulés avec SpaceX. Chaque satellite Starlink en orbite contient des composants Filtronic. La v3 de la constellation (42 000 satellites cibles) = commandes exponentielles.</div>
+    <div class="cc-why">💡 Scalabilité directe : 7 000 satellites actuels → 42 000 objectif. Filtronic fournit les composants RF essentiels de chacun.</div>
+  </div>
+
+  <div class="company-card tier3 r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">KOSDAQ: 347700</div>
+        <div class="cc-name">Sphere Corp</div>
+        <div class="cc-tag proxy">Proxy — Score 8/10</div>
+      </div>
+      <div class="cc-score">
+        <div class="cc-score-n hi">8.0</div>
+        <div class="cc-score-l">/10</div>
+      </div>
+    </div>
+    <div class="cc-body">Fabricant de superalliages pour les composants à haute température de Starship. Accord de 1,05 Md$ sur 10 ans signé avec SpaceX. Exposition directe au programme Starship — le programme le plus capitalistique de SpaceX avec 15 Md$ investis.</div>
+    <div class="cc-why">💡 Si Starship est certifié, Sphere Corp voit sa commande de 1 Md$ s'exécuter sur 10 ans. Un accord long terme documenté = visibilité maximale.</div>
+  </div>
+</div>
+</div>
+
+<!-- ── 04 : GÉANTS DÉFENSE SPATIALE ── -->
+<div class="s" id="defense">
+<div class="s-inner">
+  <div class="eyebrow r">04 — Géants Défense & Espace</div>
+  <h2 class="r">Les acteurs qui montent mécaniquement avec la militarisation de l'espace.</h2>
+
+  <div class="hl p r">
+    <p>La Space Development Agency (SDA) américaine a attribué <strong>3,5 Md$ de contrats PWSA Tranche 3</strong> en décembre 2025 à 4 acteurs pour construire 72 satellites de défense. Le Golden Dome de Trump ajoute 4,16 Md$ à SpaceX seul. <strong>La militarisation de l'orbite est le mégatrend de la décennie</strong> — et ces entreprises en sont les bénéficiaires structurels.</p>
+    <div class="csrc">Source : SpaceNews, DefenseScoop, Spaceflight Now — déc. 2025</div>
+  </div>
+
+  <div class="company-card def r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">NASDAQ: LMT</div>
+        <div class="cc-name">Lockheed Martin</div>
+        <div class="cc-tag def">Défense spatiale</div>
+      </div>
+      <div class="cc-score">
+        <div class="cc-score-n mid">8/10</div>
+        <div class="cc-score-l">Score</div>
+      </div>
+    </div>
+    <div class="cc-metrics">
+      <div class="cc-m"><div class="cc-m-v gr">13 Md$</div><div class="cc-m-l">Revenus espace/an</div></div>
+      <div class="cc-m"><div class="cc-m-v gr">1,1 Md$</div><div class="cc-m-l">PWSA Tranche 3</div></div>
+      <div class="cc-m"><div class="cc-m-v c">Orion / GPS III</div><div class="cc-m-l">Programmes NASA</div></div>
+    </div>
+    <div class="cc-body">~13 Md$ de revenus annuels dans le spatial. Responsable de l'engin spatial Orion pour Artemis, des satellites GPS III, et de programmes de senseurs classifiés. Plus grande récompense PWSA Tranche 3 : 1,1 Md$ pour 18 satellites de tracking antimissile. Acquisition de Terran Orbital en 2024 pour la fabrication de smallsats. Pour les investisseurs cherchant une exposition spatiale sans risque startup.</div>
+    <div class="cc-why">💡 La valeur ballast : si tout le spatial spatial monte, LMT monte. Si le spatial recule, LMT résiste grâce à ses revenues défense diversifiés. Exposition spatiale avec filet de sécurité.</div>
+    <div class="cc-src">Source : Exoswan, SpaceNews, SEC filings</div>
+  </div>
+
+  <div class="company-card def r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">NYSE: NOC</div>
+        <div class="cc-name">Northrop Grumman</div>
+        <div class="cc-tag def">Défense spatiale</div>
+      </div>
+      <div class="cc-score">
+        <div class="cc-score-n mid">7.5/10</div>
+        <div class="cc-score-l">Score</div>
+      </div>
+    </div>
+    <div class="cc-metrics">
+      <div class="cc-m"><div class="cc-m-v gr">784 M$</div><div class="cc-m-l">PWSA Tranche 3</div></div>
+      <div class="cc-m"><div class="cc-m-v c">150</div><div class="cc-m-l">Sats défense prévus</div></div>
+    </div>
+    <div class="cc-body">Northrop Grumman est le spécialiste historique des satellites militaires. 784 M$ pour 18 satellites PWSA Tranche 3. Contrat PWSA Tranche 1 en 2022. L3Harris a remporté le contrat Tranche 1 tracking layer avec Northrop. Mission de tracking hypersonique pour le Pentagone. Acteur central du Golden Dome spatial.</div>
+    <div class="cc-why">💡 Chaque dollar dépensé par la Space Force ou la SDA passe partiellement par Northrop. C'est le fournisseur de confiance du Pentagone pour l'orbite militaire.</div>
+    <div class="cc-src">Source : DefenseScoop, SpaceNews</div>
+  </div>
+
+  <div class="company-card def r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">NYSE: LHX</div>
+        <div class="cc-name">L3Harris Technologies</div>
+        <div class="cc-tag def">Défense spatiale</div>
+      </div>
+      <div class="cc-score">
+        <div class="cc-score-n mid">7.5/10</div>
+        <div class="cc-score-l">Score</div>
+      </div>
+    </div>
+    <div class="cc-metrics">
+      <div class="cc-m"><div class="cc-m-v gr">843 M$</div><div class="cc-m-l">PWSA Tranche 3</div></div>
+      <div class="cc-m"><div class="cc-m-v c">Tranche 1, 2, 3</div><div class="cc-m-l">Tracking layer</div></div>
+    </div>
+    <div class="cc-body">L3Harris est le seul acteur présent sur TOUTES les tranches du PWSA Tracking Layer (Tranche 1, 2, 3). 843 M$ sur la Tranche 3. Spécialiste des capteurs et de l'électronique de défense. LOI de Kratos Defense pour des moteurs de fusées hypersoniques. Un acteur incontournable de la constellation de défense LEO.</div>
+    <div class="cc-why">💡 Présence sur l'intégralité du programme PWSA = flux de revenus récurrents sur 10 ans. La plus forte continuité contractuelle du secteur défense spatial.</div>
+    <div class="cc-src">Source : GovConWire, SpaceNews, DefenseScoop</div>
+  </div>
+</div>
+</div>
+
+<!-- ── 05 : ETF ── -->
+<div class="s" id="etf">
+<div class="s-inner">
+  <div class="eyebrow r">05 — ETF Spatiaux — L'entrée diversifiée</div>
+  <h2 class="r">Investir dans le secteur sans choisir un seul gagnant.</h2>
+
+  <div class="hl r">
+    <p>Si tu ne veux pas choisir entre RKLB, ASTS, LUNR et les autres, les ETF spatiaux offrent une exposition diversifiée à l'ensemble du secteur. Quand SpaceX crée un effet de légitimation sectorielle, <strong>l'ETF absorbe mécaniquement tous les rallyes</strong>.</p>
+  </div>
+
+  <div class="company-card tier3 r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">NYSE Arca: UFO</div>
+        <div class="cc-name">Procure Space ETF</div>
+        <div class="cc-tag etf">ETF spatial pur</div>
+      </div>
+    </div>
+    <div class="cc-body">ETF 100% dédié au spatial. Composition : Rocket Lab, Planet Labs, Viasat, AST SpaceMobile, ViaSat, Maxar, Iridium. Exposition directe à la thèse de la New Space Economy. L'ETF le plus pure-play du secteur.</div>
+    <div class="cc-why">💡 Si SpaceX monte et entraîne le secteur, UFO capte la totalité de l'effet sectoriel en un seul ticker.</div>
+  </div>
+
+  <div class="company-card tier3 r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">NASDAQ: ARKX</div>
+        <div class="cc-name">ARK Space Exploration ETF</div>
+        <div class="cc-tag etf">ETF ARK Invest</div>
+      </div>
+    </div>
+    <div class="cc-body">ETF géré activement par ARK Invest (Cathie Wood). Composition inclut Rocket Lab, Trimble, Kratos Defense, L3Harris, AeroVironment. ARK est l'analyste le plus bullish sur SpaceX (2 500 Md$ en 2030). L'ARKX reflète directement leur thèse d'investissement spatial.</div>
+    <div class="cc-why">💡 Si ARK a raison sur SpaceX, ARKX est le meilleur proxy de leur conviction sans l'exposition lock-up de SPCX.</div>
+  </div>
+
+  <div class="company-card tier3 r">
+    <div class="cc-head">
+      <div class="cc-info">
+        <div class="cc-ticker">NASDAQ: ISPY</div>
+        <div class="cc-name">VanEck Space Innovators ETF</div>
+        <div class="cc-tag etf">ETF diversifié</div>
+      </div>
+    </div>
+    <div class="cc-body">Regroupe Planet Labs, Rocket Lab, Viasat, AST SpaceMobile. Exposition large à l'innovation spatiale — des petits acteurs aux mid-caps. Une option pour ceux qui veulent une exposition sectorielle sans conviction sur un titre unique.</div>
+    <div class="cc-src">Source : Cryptoast.fr</div>
+  </div>
+</div>
+</div>
+
+<!-- ── 06 : TABLEAU COMPARATIF ── -->
+<div class="s" id="comparatif">
+<div class="s-inner">
+  <div class="eyebrow r">06 — Comparatif Global</div>
+  <h2 class="r">Toutes les opportunités spatiales côte à côte.</h2>
+
+  <div class="chart-box r">
+    <div class="cl">Performance 12 mois — Actions spatiales (en %)</div>
+    <canvas id="c_comp" height="280"></canvas>
+  </div>
+
+  <div class="chart-box r">
+    <div class="cl">Score d'opportunité global (0-10)</div>
+    <canvas id="c_score" height="300"></canvas>
+  </div>
+
+  <div class="chart-box r">
+    <div class="cl">Revenus 2025 — Actions spatiales cotées (M$)</div>
+    <canvas id="c_rev" height="260"></canvas>
+  </div>
+</div>
+</div>
+
+<!-- ── 07 : MATRICE RISQUE/OPPORTUNITÉ ── -->
+<div class="s" id="matrice">
+<div class="s-inner">
+  <div class="eyebrow r">07 — Matrice Risque / Opportunité</div>
+  <h2 class="r">Où placer chaque action dans ton portefeuille spatial.</h2>
+
+  <div class="hl y r">
+    <p><strong>Règle d'or :</strong> Dans le spatial, le risque et l'opportunité sont directement corrélés. Les pure-plays pré-rentables (ASTS, LUNR) offrent les plus forts upside — et les plus forts risques de dilution ou d'échec technique. Les géants défense (LMT, NOC) offrent une exposition stable avec moins d'upside. <strong>La bonne allocation dépend de ton horizon et de ta tolérance au risque.</strong></p>
+  </div>
+
+  <div class="card g- r">
+    <div class="ci">🛡️</div>
+    <div class="ct">Profil CONSERVATEUR — Défense spatiale établie</div>
+    <div class="cb">Lockheed Martin (LMT), Northrop Grumman (NOC), L3Harris (LHX). Revenus défense prévisibles, dividendes, contrats pluriannuels. Exposition spatiale sans risque startup. Upside limité (+30-50% si secteur monte fort) mais downside protégé. Pour ceux qui veulent "être dans le spatial" sans perdre de sommeil.</div>
+  </div>
+
+  <div class="card y- r">
+    <div class="ci">⚖️</div>
+    <div class="ct">Profil ÉQUILIBRÉ — Alternatives cotées avec revenus réels</div>
+    <div class="cb">Rocket Lab (RKLB), Redwire (RDW). Revenus en forte croissance, modèles validés, backlogs solides. Exposition directe aux mêmes marchés que SpaceX. Risque de dilution modéré. Pour ceux qui veulent de la croissance sectorielle avec une base fondamentale réelle.</div>
+  </div>
+
+  <div class="card r- r">
+    <div class="ci">🚀</div>
+    <div class="ct">Profil AGRESSIF — Pure-plays à fort upside</div>
+    <div class="cb">AST SpaceMobile (ASTS), Intuitive Machines (LUNR), Planet Labs (PL). Croissance explosive mais pertes importantes, chemin vers la rentabilité sur plusieurs années. Risque de dilution élevé, risque d'exécution technique maximal. Pour ceux qui acceptent de perdre leur mise en échange d'un potentiel de ×5 à ×10.</div>
+    <div class="csrc">Source : InvestingEngineer.com — recommande de ne pas dépasser 3-5% de portefeuille par titre</div>
+  </div>
+
+  <div class="card p- r">
+    <div class="ci">🔗</div>
+    <div class="ct">Profil PROXY — Chaîne de valeur directe SpaceX</div>
+    <div class="cb">Wistron NeWeb (6285), Filtronic (FTC), Sphere Corp (347700). Contrats documentés avec SpaceX ou Starlink. Valorisations raisonnables. Croissance mécanique liée aux abonnés Starlink et aux missions Starship. Le meilleur rapport risque/récompense pour une exposition SpaceX sans le multiple de 101x.</div>
+  </div>
+</div>
+</div>
+
+<!-- ── 08 : CATALYSEURS ── -->
+<div class="s" id="catalyseurs">
+<div class="s-inner">
+  <div class="eyebrow r">08 — Catalyseurs & Risques à surveiller</div>
+  <h2 class="r">Ce qui peut tout accélérer — ou tout freiner.</h2>
+
+  <div class="tier-label r"><div class="tier-dot" style="background:var(--gr)"></div><div class="tier-text" style="color:var(--gr)">Catalyseurs haussiers</div></div>
+
+  <div class="card g- r">
+    <div class="ci">🚀</div><div class="ct">IPO SpaceX — L'effet Nvidia pour le spatial</div>
+    <div class="cb">L'IPO SPCX crée un benchmark sectoriel qui n'existait pas. Les fonds indiciels doivent acheter. L'argent institutionnel s'écoule dans tout le secteur. Chaque action listée dans ce rapport bénéficiera mécaniquement de l'afflux de capitaux.</div>
+  </div>
+  <div class="card g- r">
+    <div class="ci">🌙</div><div class="ct">Certification Starship — L'accélérateur de tout</div>
+    <div class="cb">Si Starship est certifié pour les vols commerciaux, le coût d'accès à l'orbite chute encore. Chaque entreprise spatiale cotée qui dépend d'accès à l'orbite voit son modèle économique s'améliorer instantanément.</div>
+  </div>
+  <div class="card g- r">
+    <div class="ci">🛡️</div><div class="ct">Montée des budgets défense spatiale (Golden Dome)</div>
+    <div class="cb">Le Golden Dome de Trump représente des dizaines de milliards sur 10 ans pour la constellation de défense orbitale. Lockheed, Northrop, L3Harris, Rocket Lab — tous bénéficiaires directs de ce programme.</div>
+  </div>
+  <div class="card g- r">
+    <div class="ci">📡</div><div class="ct">Lancement BlueBird ASTS mi-juin</div>
+    <div class="cb">Si AST SpaceMobile déploie avec succès ses prochains satellites BlueBird, la validation technologique du "direct-to-device" peut déclencher un rallye massif sur ASTS et légitimer la thèse télécom spatiale.</div>
+  </div>
+
+  <div class="tier-label r"><div class="tier-dot" style="background:var(--r)"></div><div class="tier-text" style="color:var(--r)">Risques à surveiller</div></div>
+
+  <div class="card r- r">
+    <div class="ci">💥</div><div class="ct">Non-linéarité spatiale — L'explosion peut tout stopper</div>
+    <div class="cb">L'explosion Blue Origin NG4 du 28 mai a fait chuter RKLB, ASTS, LUNR, RDW en prémarket. Un échec de Starship, un incident orbital, ou une suspension FAA peut déclencher une correction sectorielle. Ce risque est structurel et non modélisable.</div>
+    <div class="csrc">Source : Stocktwits, juin 2026</div>
+  </div>
+  <div class="card r- r">
+    <div class="ci">📉</div><div class="ct">Valorisations déjà tendues post-rally</div>
+    <div class="cb">RKLB à 49 Md$ de market cap pour 602 M$ de revenus = 81x. ASTS à 133$ vs zéro revenu significatif. Les multiples sont extrêmes. Un profit warning, un retard technique, ou une sortie des fonds peut déclencher -30 à -50% même sur une bonne nouvelle relative.</div>
+  </div>
+  <div class="card r- r">
+    <div class="ci">🔋</div><div class="ct">Dilution — Le risque invisible des startups spatiales</div>
+    <div class="cb">ASTS, LUNR, PL, RDW brûlent tous du cash. Quand le cash s'épuise, ils émettent de nouvelles actions — ce qui dilue les actionnaires existants. Vérifier les runway (mois de trésorerie disponible) avant d'investir dans les pure-plays.</div>
+  </div>
+</div>
+</div>
+
+<!-- CTA -->
+<div class="cta" id="telegram">
+  <div class="cta-ey">// Rejoindre la communauté</div>
+  <h2 class="cta-t">La liste complète des<br><span>opportunités spatiales</span><br>disponible sur Telegram.</h2>
+  <p class="cta-sub">Analyses, proxies, actions défense, alertes IPO. Disponible <strong style="color:var(--g)">uniquement sur notre Telegram</strong>, pendant quelques jours.</p>
+  <a href="https://t.me/crypto_comiks" class="cta-btn" target="_blank">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.277-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    Rejoindre — @crypto_comiks
+  </a>
+  <p class="cta-note">// Exclusif · Quelques jours seulement · 2 600+ membres</p>
+</div>
+
+<footer>
+  <p>© 2026 <a href="https://t.me/crypto_comiks">CryptoComiks</a> · @crypto_comiks · À titre éducatif uniquement · Pas de conseil en investissement</p>
+  <p>Sources : MarketBeat · Cryptoast.fr · 247wallst.com · Yahoo Finance · TS2 Space · Motley Fool · Stocktwits · SpaceNews · DefenseScoop · Spaceflight Now · InvestingEngineer.com · Finviz · GovConWire</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+/* ── STARFIELD ── */
+const cv=document.getElementById('space'),cx=cv.getContext('2d');
+let W,H;
+function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+
+const STARS=[];
+[[300,.2,.8,.55],[150,.5,1.4,.8],[60,1,2,1]].forEach(([n,mn,mx,ma])=>{
+  for(let i=0;i<n;i++) STARS.push({
+    x:Math.random(),y:Math.random(),
+    r:mn+Math.random()*(mx-mn),
+    a:Math.random()*ma,maxA:ma,
+    da:(.0003+Math.random()*.001)*(Math.random()<.5?1:-1),
+    hue:Math.random()<.12?(Math.random()<.5?210:40):0
+  });
+});
+
+const SHOOTS=[];
+function spawnShoot(){
+  if(SHOOTS.length<3&&Math.random()<.007){
+    SHOOTS.push({x:Math.random()*W,y:Math.random()*H*.5,len:80+Math.random()*120,angle:Math.PI/6+Math.random()*.5,speed:5+Math.random()*8,life:1});
+  }
+}
+
+const CLOUDS=[];
+for(let i=0;i<20;i++) CLOUDS.push({
+  x:.05+Math.random()*.9,y:.1+Math.random()*.8,
+  rx:.05+Math.random()*.2,ry:.02+Math.random()*.07,
+  angle:-Math.PI/4+Math.random()*.5,
+  alpha:.015+Math.random()*.025,
+  hue:Math.random()<.4?220:(Math.random()<.5?260:180)
+});
+
+let frame=0;
+function draw(){
+  frame++;
+  cx.clearRect(0,0,W,H);
+  const bg=cx.createLinearGradient(0,0,W*.3,H);
+  bg.addColorStop(0,'#000306');bg.addColorStop(.5,'#010a18');bg.addColorStop(1,'#000408');
+  cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+
+  CLOUDS.forEach(c=>{
+    cx.save();cx.translate(c.x*W,c.y*H);cx.rotate(c.angle);
+    const g=cx.createRadialGradient(0,0,0,0,0,c.rx*W);
+    g.addColorStop(0,`hsla(${c.hue},55%,75%,${c.alpha})`);
+    g.addColorStop(.6,`hsla(${c.hue},40%,55%,${c.alpha*.3})`);
+    g.addColorStop(1,'transparent');
+    cx.scale(1,(c.ry*H)/(c.rx*W));
+    cx.beginPath();cx.arc(0,0,c.rx*W,0,Math.PI*2);
+    cx.fillStyle=g;cx.fill();cx.restore();
+  });
+
+  const t=frame*.0008;
+  [[.18+Math.sin(t)*.025,.28,'0,80,180',.055,.3*W],
+   [.72+Math.cos(t*.65)*.02,.68,'0,40,140',.04,.25*W],
+   [.45,.12+Math.sin(t*.45)*.03,'20,0,120',.03,.18*W]
+  ].forEach(([x,y,rgb,a,r])=>{
+    const g=cx.createRadialGradient(x*W,y*H,0,x*W,y*H,r);
+    g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,'transparent');
+    cx.fillStyle=g;cx.beginPath();cx.arc(x*W,y*H,r,0,Math.PI*2);cx.fill();
+  });
+
+  STARS.forEach(s=>{
+    s.a+=s.da;if(s.a<.04||s.a>s.maxA)s.da*=-1;
+    cx.fillStyle=s.hue?`hsla(${s.hue},80%,90%,${s.a})`:`rgba(210,228,255,${s.a})`;
+    cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);cx.fill();
+  });
+
+  spawnShoot();
+  for(let i=SHOOTS.length-1;i>=0;i--){
+    const s=SHOOTS[i];
+    s.x+=Math.cos(s.angle)*s.speed;s.y+=Math.sin(s.angle)*s.speed;s.life-=.022;
+    if(s.life<=0){SHOOTS.splice(i,1);continue}
+    const tx=s.x-Math.cos(s.angle)*s.len,ty=s.y-Math.sin(s.angle)*s.len;
+    const gd=cx.createLinearGradient(tx,ty,s.x,s.y);
+    gd.addColorStop(0,'rgba(255,255,255,0)');gd.addColorStop(1,`rgba(200,235,255,${s.life*.85})`);
+    cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(s.x,s.y);cx.strokeStyle=gd;cx.lineWidth=1.5;cx.stroke();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+window.addEventListener('scroll',()=>{
+  const el=document.documentElement;
+  document.getElementById('prog').style.width=(el.scrollTop/(el.scrollHeight-el.clientHeight)*100)+'%';
+});
+
+const ro=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')}),{threshold:.07});
+document.querySelectorAll('.r').forEach(el=>ro.observe(el));
+
+Chart.defaults.color='rgba(58,82,114,.9)';
+Chart.defaults.borderColor='rgba(0,200,255,.07)';
+Chart.defaults.font.family="'Sora',sans-serif";
+Chart.defaults.font.size=10.5;
+
+const A='rgba(0,204,255,1)',AT='rgba(0,204,255,.15)';
+const G='rgba(240,180,41,1)',GT='rgba(240,180,41,.15)';
+const R='rgba(240,64,96,1)',RT='rgba(240,64,96,.12)';
+const P='rgba(155,109,255,1)',PT='rgba(155,109,255,.12)';
+const Gr='rgba(0,217,139,1)',GrT='rgba(0,217,139,.12)';
+const Or='rgba(255,124,58,1)',OrT='rgba(255,124,58,.12)';
+
+// c_perf — performances 12 mois
+new Chart('c_perf',{type:'bar',data:{
+  labels:['RKLB','ASTS','RDW','LUNR','PL','S&P500'],
+  datasets:[{
+    label:'Perf. 12 mois (%)',
+    data:[425,381,240,181,169,14],
+    backgroundColor:[GrT,GrT,AT,AT,GT,'rgba(58,82,114,.2)'],
+    borderColor:[Gr,Gr,A,A,G,'rgba(58,82,114,.5)'],
+    borderWidth:1.5,borderRadius:5
+  }]
+},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'rgba(58,82,114,.9)'},grid:{display:false}},y:{ticks:{color:'rgba(58,82,114,.9)',callback:v=>'+'+v+'%'}}}}});
+
+// c_comp — score opportunité
+new Chart('c_score',{type:'bar',indexAxis:'y',data:{
+  labels:['Rocket Lab (RKLB)','AST SpaceMobile (ASTS)','Intuitive Machines (LUNR)','Redwire (RDW)','Planet Labs (PL)','Lockheed Martin (LMT)','Northrop Grumman (NOC)','L3Harris (LHX)','WNC (Proxy SpaceX)','ETF UFO/ARKX'],
+  datasets:[{
+    label:'Score /10',
+    data:[9,8,8,7,7,8,7.5,7.5,9.5,7],
+    backgroundColor:[GrT,GrT,GrT,AT,AT,PT,PT,PT,GT,OrT],
+    borderColor:[Gr,Gr,Gr,A,A,P,P,P,G,Or],
+    borderWidth:1.5,borderRadius:4
+  }]
+},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{min:0,max:10,ticks:{color:'rgba(58,82,114,.9)'}},y:{ticks:{color:'rgba(214,232,255,.72)',font:{size:10}},grid:{display:false}}}}});
+
+// c_rev — revenus 2025
+new Chart('c_rev',{type:'bar',data:{
+  labels:['Rocket Lab','Planet Labs','Redwire','Intuitive Machines','AST SpaceMobile'],
+  datasets:[{
+    label:'Revenus 2025 (M$)',
+    data:[602,307,335,210,38],
+    backgroundColor:[GrT,AT,PT,GT,OrT],
+    borderColor:[Gr,A,P,G,Or],
+    borderWidth:1.5,borderRadius:5
+  }]
+},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'rgba(58,82,114,.9)'},grid:{display:false}},y:{ticks:{color:'rgba(58,82,114,.9)',callback:v=>v+'M$'}}}}});
+</script>
+</body>
+</html>
